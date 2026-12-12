@@ -90,6 +90,7 @@ function normalizeSkills(value) {
 
 // Check and tidy one form. Returns { errors } (field name -> message) or { profile }.
 function readProfile(body = {}) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) body = {};
   const errors = {};
 
   // The name is done, as an example: required, cleaned, with a length limit.
